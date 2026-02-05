@@ -14,8 +14,14 @@ export default function JobApplicants() {
   const { user } = useAuth();
 
   useEffect(() => {
-    api.jobs.get(id).then(setJob).catch(() => setJob(null));
-    api.jobs.applications(id).then(setApplicants).catch(() => setApplicants([]));
+    api.jobs
+      .get(id)
+      .then(setJob)
+      .catch(() => setJob(null));
+    api.jobs
+      .applications(id)
+      .then(setApplicants)
+      .catch(() => setApplicants([]));
   }, [id]);
 
   if (user?.role !== "employer") {
@@ -116,7 +122,9 @@ export default function JobApplicants() {
                 </p>
                 <p className="text-sm text-slate-500">Status: {a.status}</p>
                 {a.cover_letter && (
-                  <p className="text-sm text-slate-600 mt-2">{a.cover_letter}</p>
+                  <p className="text-sm text-slate-600 mt-2">
+                    {a.cover_letter}
+                  </p>
                 )}
               </div>
             ))

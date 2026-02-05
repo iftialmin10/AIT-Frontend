@@ -80,7 +80,8 @@ export default function Invitations() {
                   <p className="text-sm text-slate-600 mt-2">{inv.message}</p>
                 )}
                 <p className="text-sm text-slate-500 mt-1">
-                  Status: {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
+                  Status:{" "}
+                  {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
                 </p>
                 {inv.status === "pending" && (
                   <div className="mt-3 flex gap-2">

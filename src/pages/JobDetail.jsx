@@ -13,7 +13,10 @@ export default function JobDetail() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.jobs.get(id).then(setJob).catch(() => setJob(null));
+    api.jobs
+      .get(id)
+      .then(setJob)
+      .catch(() => setJob(null));
   }, [id]);
 
   const deadlinePassed =
@@ -58,8 +61,7 @@ export default function JobDetail() {
           )}
           {job.application_deadline && (
             <p className="text-sm text-slate-500 mt-1">
-              Deadline:{" "}
-              {new Date(job.application_deadline).toLocaleString()}
+              Deadline: {new Date(job.application_deadline).toLocaleString()}
               {deadlinePassed && (
                 <span className="text-red-600 ml-1">(Passed)</span>
               )}

@@ -25,7 +25,9 @@ export default function JobEdit() {
         setTitle(job.title);
         setCompany(job.company);
         setTechStack(job.tech_stack || "");
-        setDeadline(job.application_deadline ? job.application_deadline.slice(0, 16) : "");
+        setDeadline(
+          job.application_deadline ? job.application_deadline.slice(0, 16) : ""
+        );
         setLocation(job.location || "");
         setDescription(job.description || "");
         setRequirements(job.requirements || "");

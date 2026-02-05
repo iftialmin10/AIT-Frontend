@@ -39,7 +39,10 @@ export default function TalentsMatched() {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b border-slate-200 px-4 py-3">
-        <Link to={jobId ? `/jobs/${jobId}` : "/"} className="text-slate-800 hover:underline">
+        <Link
+          to={jobId ? `/jobs/${jobId}` : "/"}
+          className="text-slate-800 hover:underline"
+        >
           ← Back
         </Link>
       </header>
